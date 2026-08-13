@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#9f73af">
+    <title>زاول | تصاريح الإبحار</title>
+
+    <style>
+        /* ================================================================
+           1.  النظام الأساسي – تصميم نظيف ومنظم
+           ================================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #9f73af;
+            --primary-dark: #7b4f8c;
+            --primary-light: #f3ebf6;
+            --primary-gradient: linear-gradient(145deg, #9f73af, #7b4f8c);
+            --gold: #fbbf24;
+            --gold-dark: #b45309;
+            --bg: #f8f5fa;
+            --card-bg: #ffffff;
+            --text: #1e1b2e;
+            --text-muted: #5b526b;
+            --shadow: 0 12px 40px rgba(159, 115, 175, 0.12);
+            --radius: 28px;
+            --radius-sm: 16px;
+            --font-size: 24px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            padding: 20px 16px 60px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: var(--text);
+            font-size: var(--font-size);
+            line-height: 1.6;
+        }
+
+        .app {
+            max-width: 780px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 28px 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(159, 115, 175, 0.08);
+        }
+
+        /* ================================================================
+           2.  الهيدر
+           ================================================================ */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 22px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ================================================================
+           3.  شريط الأدوات
+           ================================================================ */
+        .toolbar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 9999px;
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 64px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .tool-btn:active {
+            transform: scale(0.94);
+        }
+
+        .tool-btn.primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(159, 115, 175, 0.2);
+        }
+
+        .tool-btn.primary:hover {
+            box-shadow: 0 12px 28px rgba(159, 115, 175, 0.3);
+        }
+
+        .tool-btn.gold {
+            background: #fef9e7;
+            color: var(--gold-dark);
+            border: 2px solid var(--gold);
+        }
+
+        .tool-btn.gold:hover {
+            background: #fef3c7;
+        }
+
+        .tool-btn .badge {
+            font-size: 16px;
+            font-weight: 600;
+            color: #6b7280;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 2px 14px;
+            border-radius: 9999px;
+        }
+
+        .tool-btn .icon-zoom {
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .tool-btn .icon-zoom.zoomed {
+            transform: rotate(180deg);
+        }
+
+        /* ================================================================
+           4.  الخطوات
+           ================================================================ */
+        .step {
+            background: #faf8fc;
+            border-radius: var(--radius-sm);
+            padding: 28px 24px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(159, 115, 175, 0.08);
+            transition: 0.2s;
+        }
+
+        .step:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .step-header {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(159, 115, 175, 0.08);
+        }
+
+        .step-header .num {
+            background: var(--primary-gradient);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        /* ================================================================
+           5.  مسح الهوية والكاميرا
+           ================================================================ */
+        .scan-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .scan-btn {
+            width: 100%;
+            padding: 26px 20px;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 9999px;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 900;
+            box-shadow: 0 12px 32px rgba(159, 115, 175, 0.2);
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .scan-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 6px 16px rgba(159, 115, 175, 0.1);
+        }
+
+        .fallback-upload {
+            width: 100%;
+            padding: 18px;
+            background: #fff;
+            border: 2px dashed var(--primary);
+            border-radius: 9999px;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+            min-height: 68px;
+        }
+
+        .fallback-upload:hover {
+            background: var(--primary-light);
+        }
+
+        .camera-box {
+            margin-top: 16px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #000;
+            display: none;
+            position: relative;
+            aspect-ratio: 4/3;
+        }
+
+        .camera-box.active {
+            display: block;
+        }
+
+        .camera-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .camera-box .actions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding: 0 16px;
+        }
+
+        .camera-box .actions button {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 9999px;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 56px;
+            backdrop-filter: blur(8px);
+        }
+
+        .camera-box .actions .capture {
+            background: #fff;
+            color: #1e1b2e;
+            flex: 1;
+        }
+
+        .camera-box .actions .close {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            flex: 0.4;
+        }
+
+        .camera-box .actions button:active {
+            transform: scale(0.94);
+        }
+
+        /* ================================================================
+           6.  حقول الإدخال + استعلام
+           ================================================================ */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .form-grid .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-grid label {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .form-grid input {
+            padding: 16px 18px;
+            border-radius: var(--radius-sm);
+            border: 2px solid #e5e7eb;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            background: #fff;
+            transition: 0.2s;
+            min-height: 64px;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .form-grid input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(159, 115, 175, 0.08);
+        }
+
+        .query-btn {
+            grid-column: 1 / -1;
+            padding: 18px;
+            background: #fff;
+            border: 3px solid var(--primary);
+            border-radius: 9999px;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .query-btn:hover {
+            background: var(--primary-light);
+        }
+        .query-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* ================================================================
+           7.  نتائج الاستعلام
+           ================================================================ */
+        .result-box {
+            background: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            border-radius: var(--radius-sm);
+            padding: 20px 18px;
+            margin-top: 20px;
+            display: none;
+            animation: fade 0.4s ease;
+        }
+
+        .result-box .title {
+            font-size: 26px;
+            font-weight: 900;
+            color: #065f46;
+            margin-bottom: 10px;
+        }
+
+        .result-box .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 20px;
+            font-weight: 700;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
+        }
+
+        .result-box .row:last-child {
+            border-bottom: none;
+        }
+        .result-box .label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .result-box .value {
+            color: #065f46;
+            font-weight: 800;
+        }
+
+        /* ================================================================
+           8.  تحديد الوقت
+           ================================================================ */
+        .time-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .time-chip {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            border-radius: 9999px;
+            padding: 16px 22px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1 0 auto;
+            text-align: center;
+            min-height: 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        .time-chip .sub {
+            font-size: 17px;
+            font-weight: 600;
+            opacity: 0.6;
+        }
+
+        .time-chip:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .time-chip.selected {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 8px 24px rgba(159, 115, 175, 0.15);
+        }
+
+        .time-chip.selected .sub {
+            opacity: 0.8;
+            color: #f3ebf6;
+        }
+
+        .time-chip:active {
+            transform: scale(0.94);
+        }
+
+        .time-chip.last-trip {
+            border-color: var(--gold);
+            background: #fef9e7;
+            font-size: 24px;
+            min-height: 80px;
+            border-width: 3px;
+            box-shadow: 0 4px 16px rgba(251, 191, 36, 0.15);
+        }
+
+        .time-chip.last-trip .sub {
+            font-size: 18px;
+            color: var(--gold-dark);
+            opacity: 0.8;
+        }
+
+        .time-chip.last-trip:hover {
+            background: #fef3c7;
+            border-color: var(--gold-dark);
+        }
+
+        .time-chip.last-trip.selected {
+            background: var(--gold);
+            color: #1e1b2e;
+            border-color: var(--gold-dark);
+            box-shadow: 0 8px 28px rgba(251, 191, 36, 0.25);
+        }
+
+        .time-chip.last-trip.selected .sub {
+            color: #1e1b2e;
+            opacity: 0.9;
+        }
+
+        .hours-label {
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--text-muted);
+            margin: 18px 0 12px;
+        }
+
+        .hours-strip {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hour-chip {
+            background: #fff;
+            border: 2px solid #e5e7eb;
+            border-radius: 9999px;
+            padding: 14px 22px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1 1 100px;
+            text-align: center;
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hour-chip:hover {
+            border-color: var(--primary);
+        }
+        .hour-chip.selected {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: var(--primary-dark);
+        }
+        .hour-chip:active {
+            transform: scale(0.94);
+        }
+
+        /* ================================================================
+           9.  زر الصوت
+           ================================================================ */
+        .voice-btn {
+            width: 100%;
+            background: #fff;
+            border: 2px solid #fca5a5;
+            border-radius: 9999px;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #991b1b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 74px;
+            margin-top: 16px;
+        }
+
+        .voice-btn.listening {
+            background: #dc2626;
+            color: #fff;
+            border-color: #7f1d1d;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3); }
+            100% { box-shadow: 0 0 0 28px rgba(220, 38, 38, 0); }
+        }
+
+        .selected-time {
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+            border: 2px dashed var(--primary);
+            margin-top: 20px;
+            display: none;
+        }
+
+        .selected-time span {
+            color: var(--primary-dark);
+        }
+
+        /* ================================================================
+           10. زر الإصدار
+           ================================================================ */
+        .issue-btn {
+            width: 100%;
+            padding: 28px 20px;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 9999px;
+            color: #fff;
+            font-size: 32px;
+            font-weight: 900;
+            box-shadow: 0 16px 40px rgba(159, 115, 175, 0.25);
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .issue-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 8px 20px rgba(159, 115, 175, 0.1);
+        }
+
+        /* ================================================================
+           11. الإشعارات
+           ================================================================ */
+        .toast {
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 22px;
+            font-weight: 700;
+            display: none;
+            margin-top: 18px;
+            animation: fade 0.4s ease;
+            border: 2px solid transparent;
+        }
+        .toast.info {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-color: var(--primary);
+        }
+        .toast.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+        .toast.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        /* ================================================================
+           12. مودال النفاذ
+           ================================================================ */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 40, 0.6);
+            backdrop-filter: blur(12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid var(--primary);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
+            animation: fade 0.4s ease;
+        }
+        .modal-card h3 {
+            font-size: 34px;
+            color: var(--primary-dark);
+        }
+        .modal-card .code {
+            font-size: 76px;
+            font-weight: 900;
+            background: var(--primary-light);
+            border: 4px dashed var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            margin: 18px 0;
+            letter-spacing: 10px;
+            color: var(--primary-dark);
+        }
+        .modal-card .confirm {
+            background: var(--primary-gradient);
+            color: #fff;
+            border: none;
+            border-radius: 9999px;
+            padding: 22px 28px;
+            font-size: 26px;
+            font-weight: 900;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            min-height: 76px;
+        }
+        .modal-card .confirm:active {
+            transform: scale(0.96);
+        }
+
+        /* ================================================================
+           13. أدوات مساعدة
+           ================================================================ */
+        @keyframes fade {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        @media (max-width: 640px) {
+            .app { padding: 16px 12px; }
+            .step { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .time-chip { flex: 1 1 100%; }
+            .hour-chip { flex: 1 1 80px; }
+            .header h1 { font-size: 38px; }
+            .header p { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- ====== الهيدر ====== -->
+        <header class="header">
+            <h1>زاول</h1>
+            <p>تصاريح الإبحار والصيد · مربوطة بالنفاذ</p>
+        </header>
+
+        <!-- ====== شريط الأدوات ====== -->
+        <div class="toolbar">
+            <button class="tool-btn gold" id="assistantBtn">
+                🔊 استمع للتعليمات
+                <span class="badge" id="speechStatus">اضغط</span>
+            </button>
+            <button class="tool-btn primary" id="zoomBtn">
+                <span class="icon-zoom" id="zoomIcon">🔍</span>
+                <span id="zoomLabel">تكبير النص</span>
+            </button>
+        </div>
+
+        <!-- ================================================================
+             الخطوة 1: مسح الهوية
+             ================================================================ -->
+        <section class="step">
+            <div class="step-header">
+                <span class="num">١</span>
+                مسح الهوية / الإقامة
+            </div>
+
+            <div class="scan-row">
+                <button class="scan-btn" id="openCameraBtn">
+                    📷 مسح الهوية / الإقامة
+                </button>
+
+                <button class="fallback-upload" id="fallbackUpload">
+                    🖼️ رفع صورة من الاستوديو (بديل)
+                </button>
+
+                <div class="camera-box" id="cameraBox">
+                    <video id="video" autoplay playsinline></video>
+                    <div class="actions">
+                        <button class="close" id="closeCamera">✕ إلغاء</button>
+                        <button class="capture" id="capturePhoto">📸 التقاط</button>
+                    </div>
+                </div>
+
+                <div id="ocrToast" class="toast"></div>
+            </div>
+
+            <!-- حقول الإدخال + استعلام -->
+            <div class="form-grid">
+                <div class="field">
+                    <label for="idNumber">رقم الهوية / الإقامة</label>
+                    <input type="text" id="idNumber" placeholder="أدخل الرقم يدوياً" dir="ltr">
+                </div>
+                <div class="field">
+                    <label for="dob">تاريخ الميلاد</label>
+                    <input type="date" id="dob" placeholder="تاريخ الميلاد">
+                </div>
+                <button class="query-btn" id="queryBtn">🔍 استعلام</button>
+            </div>
+
+            <!-- نتائج الاستعلام -->
+            <div class="result-box" id="resultBox">
+                <div class="title">✅ تم التحقق من البيانات</div>
+                <div class="row"><span class="label">الاسم الكامل</span><span class="value" id="resName">--</span></div>
+                <div class="row"><span class="label">رقم الهوية</span><span class="value" id="resIdNum">--</span></div>
+                <div class="row"><span class="label">تاريخ الميلاد</span><span class="value" id="resDob">--</span></div>
+                <div class="row"><span class="label">الواسطة البحرية</span><span class="value" id="resBoat">--</span></div>
+                <div class="row"><span class="label">الحالة</span><span class="value" style="color:#047857;">سارية ومصرح بها</span></div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             الخطوة 2: تحديد الوقت
+             ================================================================ -->
+        <section class="step">
+            <div class="step-header">
+                <span class="num">٢</span>
+                حدد وقت الإبحار
+            </div>
+
+            <div class="time-grid">
+                <button class="time-chip" data-slot="صباحية (6ص - 12ظ)">🌅 صباحية <span class="sub">6ص - 12ظ</span></button>
+                <button class="time-chip" data-slot="بعد الظهر (4م - 9م)">☀️ بعد الظهر <span class="sub">4م - 9م</span></button>
+                <button class="time-chip" data-slot="ليلية (8م - 2ص)">🌙 ليلية <span class="sub">8م - 2ص</span></button>
+                <button class="time-chip last-trip" data-slot="تكرار الرحلة الأخيرة">🔄 آخر رحلة <span class="sub">نفس التوقيت السابق</span></button>
+            </div>
+
+            <div class="hours-label">أو حدد بالساعات:</div>
+            <div class="hours-strip">
+                <button class="hour-chip" data-hours="2">٢ س</button>
+                <button class="hour-chip" data-hours="4">٤ س</button>
+                <button class="hour-chip" data-hours="8">٨ س</button>
+                <button class="hour-chip" data-hours="12">١٢ س</button>
+            </div>
+
+            <button class="voice-btn" id="micBtn">🎙️ تحدث لتحديد الوقت أو الأوامر</button>
+            <div id="voiceToast" class="toast"></div>
+
+            <div class="selected-time" id="selectedDisplay">
+                الوقت المحدد: <span id="timeTextDisplay">--</span>
+            </div>
+            <input type="hidden" id="selectedTimeValue">
+        </section>
+
+        <!-- ================================================================
+             الخطوة 3: الإصدار
+             ================================================================ -->
+        <button class="issue-btn" id="issueBtn">
+            🔐 التوثيق بالنفاذ وإصدار التصريح
+        </button>
+
+    </div>
+
+    <!-- ====== مودال النفاذ ====== -->
+    <div class="modal" id="nafathModal">
+        <div class="modal-card">
+            <h3>النفاذ الوطني الموحد</h3>
+            <p style="font-size:22px; margin:14px 0; color:#4b5563;">افتح التطبيق واختر الرقم:</p>
+            <div class="code" id="nafathCode">--</div>
+            <p style="font-size:20px; color:#6b7280;">⏳ بانتظار الموافقة...</p>
+            <button class="confirm" id="confirmNafath">✅ تمت الموافقة، أصدر التصريح</button>
+        </div>
+    </div>
+
+    <!-- ====== Input مخفي للرفع ====== -->
+    <input type="file" id="galleryInput" class="hidden-input" accept="image/*">
+
+    <script>
+        /**
+         * ================================================================
+         *  محرك زاول – مع دقة عالية في قراءة العربية والإنجليزية
+         *  وتعبئة تلقائية صحيحة للحقول + استعلام تلقائي + صوت موثوق
+         *  قراءة الهوية (OCR) تتم عبر خادم Python/pytesseract خارجي وليس
+         *  داخل المتصفح — راجع مجلد server/ المرفق لتشغيله واستضافته.
+         * ================================================================
+         */
+        (() => {
+            'use strict';
+
+            // عنوان خادم قراءة الهوية (server/app.py). غيّره إلى عنوان الخادم الفعلي
+            // بعد نشره (مثال: 'https://ocr.your-domain.example.com'). أثناء التطوير
+            // المحلي على نفس الجهاز يمكن تركه كما هو.
+            const OCR_API_BASE = 'http://localhost:5000';
+
+            // ---- عناصر DOM ----
+            const $ = id => document.getElementById(id);
+            const dom = {
+                assistantBtn: $('assistantBtn'),
+                speechStatus: $('speechStatus'),
+                openCameraBtn: $('openCameraBtn'),
+                fallbackUpload: $('fallbackUpload'),
+                cameraBox: $('cameraBox'),
+                video: $('video'),
+                closeCamera: $('closeCamera'),
+                capturePhoto: $('capturePhoto'),
+                ocrToast: $('ocrToast'),
+                idNumber: $('idNumber'),
+                dob: $('dob'),
+                queryBtn: $('queryBtn'),
+                resultBox: $('resultBox'),
+                resName: $('resName'),
+                resIdNum: $('resIdNum'),
+                resDob: $('resDob'),
+                resBoat: $('resBoat'),
+                timeChips: document.querySelectorAll('.time-chip'),
+                hourChips: document.querySelectorAll('.hour-chip'),
+                micBtn: $('micBtn'),
+                voiceToast: $('voiceToast'),
+                selectedDisplay: $('selectedDisplay'),
+                timeTextDisplay: $('timeTextDisplay'),
+                selectedTimeValue: $('selectedTimeValue'),
+                issueBtn: $('issueBtn'),
+                nafathModal: $('nafathModal'),
+                nafathCode: $('nafathCode'),
+                confirmNafath: $('confirmNafath'),
+                zoomBtn: $('zoomBtn'),
+                zoomIcon: $('zoomIcon'),
+                zoomLabel: $('zoomLabel'),
+                galleryInput: $('galleryInput'),
+            };
+
+            // ---- الحالة ----
+            const state = {
+                verifiedData: null,
+                selectedTime: null,
+                isListening: false,
+                recognition: null,
+                stream: null,
+                isZoomed: false,
+            };
+
+            // ================================================================
+            //  1.  الصوت – مع تحميل موثوق للأصوات واختيار صوت عربي صريح
+            // ================================================================
+            const Speech = {
+                _voice: null,
+                _voicesReady: false,
+                _voicesPromise: null,
+
+                // تحميل قائمة الأصوات المتاحة بشكل موثوق (بعض المتصفحات تُحمّلها بشكل غير متزامن)
+                _loadVoices() {
+                    if (this._voicesPromise) return this._voicesPromise;
+                    this._voicesPromise = new Promise((resolve) => {
+                        if (!window.speechSynthesis) { resolve(); return; }
+                        const tryPick = () => {
+                            const voices = window.speechSynthesis.getVoices();
+                            if (voices && voices.length) {
+                                this._pickVoice(voices);
+                                resolve();
+                                return true;
+                            }
+                            return false;
+                        };
+                        if (tryPick()) return;
+                        const handler = () => {
+                            if (tryPick()) {
+                                window.speechSynthesis.removeEventListener('voiceschanged', handler);
+                                resolve();
+                            }
+                        };
+                        window.speechSynthesis.addEventListener('voiceschanged', handler);
+                        // ضمان عدم الانتظار للأبد إن لم يُطلق الحدث
+                        setTimeout(() => {
+                            window.speechSynthesis.removeEventListener('voiceschanged', handler);
+                            resolve();
+                        }, 1500);
+                    });
+                    return this._voicesPromise;
+                },
+
+                _pickVoice(voices) {
+                    this._voice =
+                        voices.find(v => v.lang === 'ar-SA') ||
+                        voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar')) ||
+                        null;
+                    this._voicesReady = true;
+                },
+
+                async speak(text, callback) {
+                    if (!window.speechSynthesis) {
+                        dom.speechStatus.textContent = '⚠️ غير مدعوم';
+                        if (callback) callback(false);
+                        return false;
+                    }
+                    try {
+                        if (!this._voicesReady) await this._loadVoices();
+
+                        window.speechSynthesis.cancel();
+                        const u = new SpeechSynthesisUtterance(text);
+                        u.lang = 'ar-SA';
+                        if (this._voice) u.voice = this._voice;
+                        u.rate = 0.85;
+                        u.pitch = 1;
+                        u.volume = 1;
+                        u.onstart = () => dom.speechStatus.textContent = '⏳ جاري النطق...';
+                        u.onend = () => {
+                            dom.speechStatus.textContent = '✅ تم';
+                            if (callback) callback(true);
+                        };
+                        u.onerror = () => {
+                            dom.speechStatus.textContent = '⚠️ فشل';
+                            if (callback) callback(false);
+                        };
+                        window.speechSynthesis.speak(u);
+                        return true;
+                    } catch (e) {
+                        dom.speechStatus.textContent = '⚠️ خطأ';
+                        if (callback) callback(false);
+                        return false;
+                    }
+                },
+
+                speakGuidance() {
+                    const msg =
+                        'مرحباً في زاول. اتبع الخطوات بالترتيب: أولاً، اضغط على مسح الهوية لالتقاط صورة البطاقة. ستظهر البيانات في الحقول تلقائياً وسيتم الاستعلام عنها مباشرة. بعد ذلك اختر وقت الإبحار من الخيارات أو بالساعات. وأخيراً اضغط على التوثيق بالنفاذ لإصدار التصريح. يمكنك أيضاً استخدام الأوامر الصوتية: تعليمات، مسح، وقت، إصدار.';
+                    this.speak(msg);
+                },
+
+                initRecognition() {
+                    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    if (!SR) {
+                        dom.micBtn.style.opacity = '0.6';
+                        dom.micBtn.title = 'المتصفح لا يدعم التعرف الصوتي';
+                        return false;
+                    }
+                    state.recognition = new SR();
+                    state.recognition.lang = 'ar-SA';
+                    state.recognition.continuous = false;
+                    state.recognition.interimResults = false;
+
+                    state.recognition.onresult = (e) => {
+                        const transcript = e.results[0][0].transcript.trim().toLowerCase();
+                        this._processVoiceCommand(transcript);
+                        this.stopListening();
+                    };
+
+                    state.recognition.onerror = (e) => {
+                        let msg = '⚠️ لم نسمعك جيداً';
+                        if (e.error === 'not-allowed') msg = '⚠️ يرجى منح صلاحية الميكروفون';
+                        else if (e.error === 'no-speech') msg = '⚠️ لم يتم سماع كلام، حاول مجدداً';
+                        else if (e.error === 'audio-capture') msg = '⚠️ لا يوجد ميكروفون';
+                        showToast(dom.voiceToast, msg, 'error');
+                        this.speak('حدث خطأ في الاستماع');
+                        this.stopListening();
+                    };
+
+                    state.recognition.onend = () => this.stopListening();
+                    return true;
+                },
+
+                _processVoiceCommand(transcript) {
+                    if (transcript.includes('تعليمات') || transcript.includes('مساعدة') || transcript.includes('شرح')) {
+                        this.speakGuidance();
+                        showToast(dom.voiceToast, '💬 تم تشغيل التعليمات الصوتية', 'success');
+                        return;
+                    }
+
+                    if (transcript.includes('مسح') || transcript.includes('هوية') || transcript.includes('بطاقة')) {
+                        dom.openCameraBtn.click();
+                        showToast(dom.voiceToast, '💬 جاري فتح الكاميرا', 'info');
+                        this.speak('جاري فتح الكاميرا');
+                        return;
+                    }
+
+                    if (transcript.includes('وقت') || transcript.includes('إبحار') || transcript.includes('موعد')) {
+                        const parsed = this.parseTime(transcript);
+                        if (parsed) {
+                            selectTimeSlot(parsed);
+                            showToast(dom.voiceToast, `💬 تم التعرف: "${parsed}"`, 'success');
+                            this.speak(`تم تحديد ${parsed}`);
+                        } else {
+                            showToast(dom.voiceToast, '💬 اختر الوقت من الخيارات الظاهرة', 'info');
+                            this.speak('اختر الوقت من الخيارات الظاهرة');
+                        }
+                        return;
+                    }
+
+                    if (transcript.includes('إصدار') || transcript.includes('تصريح') || transcript.includes('نفاذ')) {
+                        dom.issueBtn.click();
+                        showToast(dom.voiceToast, '💬 جاري التوجه لإصدار التصريح', 'info');
+                        this.speak('جاري التوجه لإصدار التصريح');
+                        return;
+                    }
+
+                    this.speak('لم أفهم الأمر، يمكنك قول: تعليمات، مسح، وقت، أو إصدار');
+                    showToast(dom.voiceToast, '💬 الأوامر المتاحة: تعليمات، مسح، وقت، إصدار', 'info');
+                },
+
+                parseTime(text) {
+                    const lower = text.toLowerCase();
+                    if (lower.includes('صباح') || lower.includes('الصباح') || lower.includes('6') || lower.includes('ستة'))
+                        return 'صباحية (6ص - 12ظ)';
+                    if (lower.includes('ظهر') || lower.includes('بعد الظهر') || lower.includes('مساء') || lower.includes('4') ||
+                        lower.includes('أربعة'))
+                        return 'بعد الظهر (4م - 9م)';
+                    if (lower.includes('ليل') || lower.includes('ليلة') || lower.includes('8') || lower.includes('ثمانية') ||
+                        lower.includes('2') || lower.includes('اثنين'))
+                        return 'ليلية (8م - 2ص)';
+                    const hMatch = lower.match(/(\d+)\s*ساعة|ساعتين|ساعات/);
+                    if (hMatch) {
+                        let num = parseInt(hMatch[1]);
+                        if (isNaN(num)) {
+                            if (lower.includes('ساعتين')) num = 2;
+                            else if (lower.includes('ثلاث')) num = 3;
+                            else if (lower.includes('أربع')) num = 4;
+                            else if (lower.includes('خمس')) num = 5;
+                            else if (lower.includes('ست')) num = 6;
+                            else if (lower.includes('سبع')) num = 7;
+                            else if (lower.includes('ثمان')) num = 8;
+                            else if (lower.includes('تسع')) num = 9;
+                            else if (lower.includes('عشر')) num = 10;
+                            else num = 2;
+                        }
+                        return `مدة ${num} ساعات من الآن`;
+                    }
+                    if (lower.includes('آخر') || lower.includes('نفس') || lower.includes('سابق'))
+                        return 'تكرار الرحلة الأخيرة';
+                    return null;
+                },
+
+                toggleVoiceInput() {
+                    if (!state.recognition) {
+                        const ok = this.initRecognition();
+                        if (!ok) {
+                            showToast(dom.voiceToast, '⚠️ التعرف الصوتي غير مدعوم', 'error');
+                            return;
+                        }
+                    }
+
+                    if (state.isListening) {
+                        state.recognition.stop();
+                        this.stopListening();
+                    } else {
+                        try {
+                            state.recognition.start();
+                            state.isListening = true;
+                            dom.micBtn.classList.add('listening');
+                            dom.micBtn.innerHTML = '🔴 جاري الاستماع... تحدث الآن';
+                            showToast(dom.voiceToast, '🎤 استمع للأوامر: تعليمات، مسح، وقت، إصدار', 'info');
+                            this.speak('تحدث الآن، يمكنك قول تعليمات أو مسح أو وقت أو إصدار');
+                        } catch (e) {
+                            showToast(dom.voiceToast, '⚠️ لا يمكن بدء الاستماع', 'error');
+                            this.stopListening();
+                        }
+                    }
+                },
+
+                stopListening() {
+                    state.isListening = false;
+                    dom.micBtn.classList.remove('listening');
+                    dom.micBtn.innerHTML = '🎙️ تحدث لتحديد الوقت أو الأوامر';
+                    if (state.recognition) try { state.recognition.stop(); } catch (e) {}
+                }
+            };
+
+            // ================================================================
+            //  2.  الكاميرا
+            // ================================================================
+            const Camera = {
+                async start() {
+                    try {
+                        let constraints = {
+                            video: {
+                                facingMode: { ideal: 'environment' },
+                                width: { ideal: 1280 },
+                                height: { ideal: 720 }
+                            },
+                            audio: false
+                        };
+
+                        let stream;
+                        try {
+                            stream = await navigator.mediaDevices.getUserMedia(constraints);
+                        } catch (err) {
+                            constraints.video = { width: { ideal: 1280 }, height: { ideal: 720 } };
+                            stream = await navigator.mediaDevices.getUserMedia(constraints);
+                        }
+
+                        state.stream = stream;
+                        dom.video.srcObject = stream;
+                        dom.cameraBox.classList.add('active');
+                        dom.openCameraBtn.style.display = 'none';
+                        dom.fallbackUpload.style.display = 'none';
+                        showToast(dom.ocrToast, '📷 وجه البطاقة نحو الكاميرا', 'info');
+                        Speech.speak('وجه البطاقة نحو الكاميرا');
+
+                    } catch (err) {
+                        console.warn('فشل فتح الكاميرا:', err);
+                        let errorMsg = '⚠️ لا يمكن الوصول للكاميرا';
+                        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                            errorMsg = '⚠️ يرجى منح صلاحية الكاميرا في المتصفح';
+                        } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                            errorMsg = '⚠️ لا توجد كاميرا متصلة بالجهاز';
+                        }
+                        showToast(dom.ocrToast, `${errorMsg}، استخدم رفع الصورة`, 'error');
+                        Speech.speak(errorMsg);
+                        dom.fallbackUpload.style.display = 'block';
+                        dom.galleryInput.click();
+                    }
+                },
+
+                stop() {
+                    if (state.stream) {
+                        state.stream.getTracks().forEach(t => t.stop());
+                        state.stream = null;
+                    }
+                    dom.video.srcObject = null;
+                    dom.cameraBox.classList.remove('active');
+                    dom.openCameraBtn.style.display = 'flex';
+                    dom.fallbackUpload.style.display = 'none';
+                },
+
+                capture() {
+                    const video = dom.video;
+                    if (!video.videoWidth || !video.videoHeight) {
+                        showToast(dom.ocrToast, '⚠️ لم تصل الصورة بعد، حاول مرة أخرى', 'error');
+                        return;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                    canvas.toBlob(blob => {
+                        if (blob) {
+                            const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
+                            OCR.processFile(file);
+                            this.stop();
+                        } else {
+                            showToast(dom.ocrToast, '⚠️ فشل التقاط الصورة، حاول مجدداً', 'error');
+                        }
+                    }, 'image/jpeg', 0.9);
+                }
+            };
+
+            // ================================================================
+            //  3.  OCR – قراءة عربي + إنجليزي، وتعبئة صحيحة للحقول + استعلام تلقائي
+            // ================================================================
+            const OCR = {
+                async processFile(file) {
+                    if (!file) return;
+                    showToast(dom.ocrToast, '⏳ جاري إرسال الصورة للخادم وقراءتها...', 'info');
+                    Speech.speak('جاري قراءة البطاقة');
+
+                    try {
+                        const formData = new FormData();
+                        formData.append('image', file, file.name || 'id-card.jpg');
+
+                        const response = await fetch(`${OCR_API_BASE}/api/ocr`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}`);
+                        }
+
+                        const data = await response.json();
+
+                        if (!data.success) {
+                            throw new Error(data.error || 'فشل غير معروف من الخادم');
+                        }
+
+                        console.log('نتيجة خادم OCR:', data);
+
+                        // تعبئة كل قيمة في حقلها الصحيح فقط (رقم الهوية → حقل رقم الهوية، تاريخ الميلاد → حقل تاريخ الميلاد)
+                        let gotId = false, gotDob = false;
+
+                        if (data.id) {
+                            dom.idNumber.value = data.id;
+                            gotId = true;
+                        } else {
+                            showToast(dom.ocrToast, '⚠️ لم يتم العثور على رقم الهوية في الصورة', 'error');
+                        }
+
+                        if (data.dob) {
+                            dom.dob.value = data.dob;
+                            gotDob = true;
+                        } else {
+                            showToast(dom.ocrToast, '⚠️ لم يتم العثور على تاريخ الميلاد في الصورة', 'error');
+                        }
+
+                        if (gotId && gotDob) {
+                            showToast(dom.ocrToast, '✅ تم استخراج البيانات بنجاح! جاري الاستعلام تلقائياً...', 'success');
+                            Speech.speak('تم استخراج البيانات بنجاح، جاري الاستعلام تلقائياً');
+                            // استعلام تلقائي بعد تعبئة الحقلين معاً
+                            setTimeout(() => performQuery(), 900);
+                        } else if (gotId || gotDob) {
+                            showToast(dom.ocrToast, '⚠️ تم استخراج جزء من البيانات فقط، أكمل الباقي يدوياً ثم اضغط استعلام', 'error');
+                            Speech.speak('تم استخراج جزء من البيانات فقط، أكمل الباقي يدوياً');
+                        } else {
+                            showToast(dom.ocrToast, '⚠️ فشل استخراج البيانات، أدخلها يدوياً', 'error');
+                            Speech.speak('فشل استخراج البيانات، أدخلها يدوياً');
+                        }
+
+                    } catch (err) {
+                        console.error('خطأ في الاتصال بخادم OCR:', err);
+                        showToast(dom.ocrToast, '⚠️ تعذّر الاتصال بخادم القراءة، أدخل البيانات يدوياً.', 'error');
+                        Speech.speak('تعذّر الاتصال بخادم القراءة، أدخل البيانات يدوياً');
+                    }
+                }
+            };
+
+            // ================================================================
+            //  4.  الاستعلام (محاكاة)
+            // ================================================================
+            function performQuery() {
+                const id = dom.idNumber.value.trim();
+                const dob = dom.dob.value;
+
+                if (!id) {
+                    showToast(dom.ocrToast, '⚠️ يرجى إدخال رقم الهوية', 'error');
+                    Speech.speak('يرجى إدخال رقم الهوية');
+                    return;
+                }
+
+                if (!dob) {
+                    showToast(dom.ocrToast, '⚠️ يرجى إدخال تاريخ الميلاد', 'error');
+                    Speech.speak('يرجى إدخال تاريخ الميلاد');
+                    return;
+                }
+
+                showToast(dom.ocrToast, '⏳ جاري الاستعلام...', 'info');
+                Speech.speak('جاري الاستعلام');
+
+                setTimeout(() => {
+                    const isSaudi = id.startsWith('1');
+                    const name = isSaudi ? 'حاتم النصر' : 'محمود عثمان السيد';
+                    const boat = 'شاعرة البحر (ZW-4092)';
+
+                    dom.resName.textContent = name;
+                    dom.resIdNum.textContent = id;
+                    dom.resDob.textContent = dob;
+                    dom.resBoat.textContent = boat;
+                    dom.resultBox.style.display = 'block';
+
+                    state.verifiedData = {
+                        name: name,
+                        idNumber: id,
+                        dob: dob,
+                        boatName: boat,
+                        docType: isSaudi ? 'هوية وطنية سعودية' : 'إقامة مقيم مجددة'
+                    };
+
+                    showToast(dom.ocrToast, '✅ تم التحقق بنجاح!', 'success');
+                    Speech.speak(`تم التحقق من ${name}`);
+                }, 1200);
+            }
+
+            // ================================================================
+            //  5.  الوقت
+            // ================================================================
+            const TimeSelector = {
+                selectChip(el) {
+                    dom.timeChips.forEach(c => c.classList.remove('selected'));
+                    dom.hourChips.forEach(c => c.classList.remove('selected'));
+                    el.classList.add('selected');
+                    const text = el.dataset.slot || 'وقت محدد';
+                    this._set(text);
+                },
+
+                selectHour(el) {
+                    dom.timeChips.forEach(c => c.classList.remove('selected'));
+                    dom.hourChips.forEach(c => c.classList.remove('selected'));
+                    el.classList.add('selected');
+                    const text = `مدة ${el.dataset.hours} ساعات من الآن`;
+                    this._set(text);
+                },
+
+                _set(text) {
+                    state.selectedTime = text;
+                    dom.selectedTimeValue.value = text;
+                    dom.timeTextDisplay.textContent = text;
+                    dom.selectedDisplay.style.display = 'block';
+                    Speech.speak(`تم اختيار ${text}`);
+                },
+
+                get() { return state.selectedTime; }
+            };
+
+            function selectTimeSlot(slotText) {
+                let found = false;
+                dom.timeChips.forEach(chip => {
+                    if (chip.dataset.slot === slotText) {
+                        TimeSelector.selectChip(chip);
+                        found = true;
+                    }
+                });
+                if (!found) {
+                    dom.hourChips.forEach(hc => {
+                        if (hc.dataset.hours && slotText.includes(hc.dataset.hours)) {
+                            TimeSelector.selectHour(hc);
+                            found = true;
+                        }
+                    });
+                    if (!found) selectTimeText(slotText);
+                }
+            }
+
+            function selectTimeText(text) {
+                dom.timeChips.forEach(c => c.classList.remove('selected'));
+                dom.hourChips.forEach(c => c.classList.remove('selected'));
+                state.selectedTime = text;
+                dom.selectedTimeValue.value = text;
+                dom.timeTextDisplay.textContent = text;
+                dom.selectedDisplay.style.display = 'block';
+                Speech.speak(`تم اختيار ${text}`);
+            }
+
+            // ================================================================
+            //  6.  النفاذ
+            // ================================================================
+            const Nafath = {
+                start() {
+                    if (!state.verifiedData) {
+                        showToast(dom.ocrToast, '⚠️ يرجى إجراء الاستعلام أولاً.', 'error');
+                        Speech.speak('يرجى الضغط على استعلام أولاً');
+                        return;
+                    }
+                    if (!state.selectedTime) {
+                        showToast(dom.voiceToast, '⚠️ حدد وقت الإبحار.', 'error');
+                        Speech.speak('حدد وقت الإبحار');
+                        return;
+                    }
+                    const code = Math.floor(10 + Math.random() * 89);
+                    dom.nafathCode.textContent = code;
+                    dom.nafathModal.classList.add('active');
+                    Speech.speak(`اختر الرقم ${code} في تطبيق النفاذ`);
+                },
+
+                complete() {
+                    dom.nafathModal.classList.remove('active');
+                    const d = state.verifiedData;
+                    const num = 'ZAWIL-2026-' + Math.floor(100000 + Math.random() * 900000);
+                    const msg =
+                        `🎉 تم إصدار التصريح!\n\nرقم: ${num}\nالمستفيد: ${d.name}\nرقم الهوية: ${d.idNumber}\nتاريخ الميلاد: ${d.dob}\nالواسطة: ${d.boatName}\nالوقت: ${state.selectedTime}`;
+                    showToast(dom.ocrToast, `✅ صدر التصريح ${num}`, 'success');
+                    Speech.speak(`مبروك يا ${d.name}، صدر التصريح`);
+                    alert(msg);
+
+                    // إعادة تعيين
+                    state.verifiedData = null;
+                    dom.resultBox.style.display = 'none';
+                    dom.selectedDisplay.style.display = 'none';
+                    dom.timeChips.forEach(c => c.classList.remove('selected'));
+                    dom.hourChips.forEach(c => c.classList.remove('selected'));
+                    state.selectedTime = null;
+                    dom.idNumber.value = '';
+                    dom.dob.value = '';
+                }
+            };
+
+            // ================================================================
+            //  7.  أدوات مساعدة
+            // ================================================================
+            function showToast(el, message, type = 'info') {
+                el.className = `toast ${type}`;
+                el.textContent = message;
+                el.style.display = 'block';
+                clearTimeout(el._timer);
+                el._timer = setTimeout(() => { el.style.display = 'none'; }, 7000);
+            }
+
+            // ================================================================
+            //  8.  تكبير النص
+            // ================================================================
+            function toggleZoom() {
+                const root = document.documentElement;
+                const current = parseFloat(getComputedStyle(root).getPropertyValue('--font-size')) || 24;
+                const newSize = current === 24 ? 30 : 24;
+                root.style.setProperty('--font-size', newSize + 'px');
+
+                state.isZoomed = !state.isZoomed;
+                dom.zoomIcon.classList.toggle('zoomed', state.isZoomed);
+                dom.zoomLabel.textContent = state.isZoomed ? 'تصغير النص' : 'تكبير النص';
+
+                Speech.speak(state.isZoomed ? 'تم تكبير النص' : 'تم تصغير النص');
+            }
+
+            // ================================================================
+            //  9.  ربط الأحداث وبدء التشغيل
+            // ================================================================
+            function init() {
+                dom.assistantBtn.addEventListener('click', () => Speech.speakGuidance());
+                dom.openCameraBtn.addEventListener('click', () => Camera.start());
+                dom.closeCamera.addEventListener('click', () => Camera.stop());
+                dom.capturePhoto.addEventListener('click', () => Camera.capture());
+
+                dom.fallbackUpload.addEventListener('click', () => dom.galleryInput.click());
+                dom.galleryInput.addEventListener('change', (e) => {
+                    if (e.target.files.length) {
+                        OCR.processFile(e.target.files[0]);
+                        dom.fallbackUpload.style.display = 'none';
+                    }
+                    e.target.value = '';
+                });
+
+                dom.queryBtn.addEventListener('click', performQuery);
+
+                dom.timeChips.forEach(c => c.addEventListener('click', () => TimeSelector.selectChip(c)));
+                dom.hourChips.forEach(c => c.addEventListener('click', () => TimeSelector.selectHour(c)));
+
+                dom.micBtn.addEventListener('click', () => Speech.toggleVoiceInput());
+
+                dom.issueBtn.addEventListener('click', () => Nafath.start());
+                dom.confirmNafath.addEventListener('click', () => Nafath.complete());
+
+                dom.zoomBtn.addEventListener('click', toggleZoom);
+
+                Speech.initRecognition();
+
+                // تجهيز قائمة الأصوات مسبقاً دون تشغيل تلقائي للصوت،
+                // لأن أغلب المتصفحات (وخصوصاً على الجوال) تمنع تشغيل الصوت
+                // قبل أي تفاعل مباشر من المستخدم مع الصفحة.
+                if (window.speechSynthesis) {
+                    Speech._loadVoices();
+                }
+                showToast(dom.ocrToast, '👋 مرحباً بك في زاول، اضغط "استمع للتعليمات" لسماع شرح الخطوات', 'info');
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
